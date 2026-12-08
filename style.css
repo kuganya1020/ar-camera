@@ -1411,6 +1411,6 @@ body.adjustment-mode .capture-ui, body.adjustment-mode .effects-dock { opacity: 
   }
 
   .capture-ui {
-    bottom: calc(126px + var(--bottom-safe));
+    bottom: calc(116px + var(--bottom-safe));
   }
 }

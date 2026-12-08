@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" href="app_icon.png.optimized.png?v=20260802">
   <link rel="manifest" href="manifest.webmanifest?v=20261112-offline">
   <title>AR Camera</title>
-  <link rel="stylesheet" href="style.css?v=20261115-fixed-4x3-stage">
+  <link rel="stylesheet" href="style.css?v=20261208-shutter-position">
   <script>
     (() => {
       let platform = "";
@@ -27,7 +27,7 @@
   </script>
   <script defer src="vendor/p5.min.js?v=1.9.4" onerror="window.AR_CAMERA_DEPENDENCY_ERROR=true"></script>
   <script defer src="vendor/ml5.min.js?v=1.2.1" onerror="window.AR_CAMERA_DEPENDENCY_ERROR=true"></script>
-  <script defer src="sketch.js?v=20261115-fixed-4x3-stage"></script>
+  <script defer src="sketch.js?v=20261115-photo-delivery"></script>
 </head>
 <body>
   <main id="app" aria-label="ARカメラ">
@@ -166,6 +166,7 @@
           <li>エフェクトの長押しでお気に入り・並べ替え・削除ができます</li>
         </ol>
         <p>追加した画像はプレビューを見ながら位置と大きさを調整できます</p>
+        <button id="delivery-setup-btn" class="secondary-btn device-settings-btn" type="button">写真受取を設定</button>
         <button id="change-platform-btn" class="secondary-btn device-settings-btn" type="button">端末設定を変更</button>
         <button id="tutorial-close-btn" class="primary-btn" type="button">OK</button>
       </div>
@@ -273,7 +274,7 @@
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=20261115-fixed-4x3-stage")
+        navigator.serviceWorker.register("./sw.js?v=20261208-shutter-position")
           .catch((error) => console.warn("オフライン準備に失敗しました", error));
       });
     }

@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" href="camera-icon.png">
   <link rel="manifest" href="manifest.webmanifest?v=camera-icon">
   <title>AR Camera</title>
-  <link rel="stylesheet" href="style.css?v=milk-panel">
+  <link rel="stylesheet" href="style.css?v=milk-status-strip">
   <script>
     (() => {
       let platform = "";
@@ -275,7 +275,7 @@
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=milk-panel")
+        navigator.serviceWorker.register("./sw.js?v=milk-status-strip")
           .catch((error) => console.warn("オフライン準備に失敗しました", error));
       });
     }

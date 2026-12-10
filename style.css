@@ -1422,6 +1422,18 @@ body.adjustment-mode .capture-ui, body.adjustment-mode .effects-dock { opacity: 
   #audio-note { position: absolute; bottom: 100%; grid-row: auto; }
 }
 
+@media (orientation: portrait) and (max-aspect-ratio: 2/3) {
+  .control-deck {
+    bottom: var(--bottom-safe);
+    min-height: 0;
+    padding-block: 4px;
+  }
+
+  .capture-ui {
+    bottom: calc(74px + var(--bottom-safe));
+  }
+}
+
 .camera-ambient { display: none; }
 
 @media (orientation: portrait) and (max-aspect-ratio: 2/3) {

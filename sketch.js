@@ -1,6 +1,7 @@
 "use strict";
 
-const APP_BUILD = "20261115-fixed-4x3-stage";
+const APP_BUILD = "20261115-photo-delivery";
+const DELIVERY_KEY_STORAGE = "arCameraDeliveryKeyV1";
 const DEFAULT_ASSETS = [
   { id: "none", name: "なし", point: "none", scale: 1, xOff: 0, yOff: 0 },
   { id: "mimi", name: "みみ", fileName: "mimi.png", point: "face", scale: 1, xOff: 0, yOff: 0 },
@@ -204,9 +205,28 @@ function setup() {
   storedAssetsPromise.finally(() => createIconList());
 }
 
+let lastAmbientPaint = -Infinity;
+const ambientLayout = window.matchMedia("(orientation: portrait) and (max-aspect-ratio: 2/3)");
+
 function draw() {
   background(12);
   if (!cameraReady || !video || video.elt.readyState < 2) return;
+  const now = performance.now();
+  if (ambientLayout.matches && now - lastAmbientPaint >= 100) {
+    lastAmbientPaint = now;
+    const preview = byId("camera-ambient-preview");
+    const ctx = preview?.getContext("2d");
+    if (ctx) {
+      const w = preview.width, h = preview.height;
+      const source = video.elt;
+      const cropWidth = Math.min(source.videoWidth, source.videoHeight * w / h);
+      const cropHeight = cropWidth * h / w;
+      if (cropWidth > 0 && cropHeight > 0) {
+        ctx.setTransform(isFrontCamera ? -1 : 1, 0, 0, 1, isFrontCamera ? w : 0, 0);
+        ctx.drawImage(source, (source.videoWidth - cropWidth) / 2, source.videoHeight - cropHeight, cropWidth, cropHeight, 0, 0, w, h);
+      }
+    }
+  }
 
   const frame = getCameraFrame();
 
@@ -1014,6 +1034,8 @@ function stopFaceDetection() {
 }
 
 function stopCameraTracks() {
+  const preview = byId("camera-ambient-preview");
+  if (preview) preview.width = preview.width;
   if (cameraStream) {
     cameraStream.getTracks().forEach((track) => track.stop());
     cameraStream = null;
@@ -1072,6 +1094,7 @@ function bindUI() {
   byId("effect-menu-delete-btn").addEventListener("click", confirmManagedEffectDelete);
   byId("help-btn").addEventListener("click", () => setModal("tutorial-overlay", true));
   byId("tutorial-close-btn").addEventListener("click", () => setModal("tutorial-overlay", false));
+  byId("delivery-setup-btn").addEventListener("click", configurePhotoDelivery);
   byId("onboarding-start-btn").addEventListener("click", closeFirstRunOnboarding);
   byId("change-platform-btn").addEventListener("click", () => {
     setModal("tutorial-overlay", false);
@@ -1587,13 +1610,14 @@ async function deleteEffect() {
 }
 
 async function takePhoto() {
-  const canvas = document.querySelector("canvas");
+  const canvas = document.querySelector("#camera-container canvas");
   if (!canvas) return;
   byId("flash-overlay").classList.remove("flash");
   void byId("flash-overlay").offsetWidth;
   byId("flash-overlay").classList.add("flash");
   const blob = await canvasToBlob(canvas, "image/jpeg", .97);
   if (!blob) return showToast("写真を保存できませんでした");
+  void uploadPhotoForDelivery(blob);
   await shareOrDownload(
     blob,
     `ar-photo-${Date.now()}.jpg`,
@@ -1601,6 +1625,46 @@ async function takePhoto() {
     "AR写真",
     "写真に保存しました"
   );
+}
+
+function configurePhotoDelivery() {
+  const current = safeStorageGet(DELIVERY_KEY_STORAGE) || "";
+  const value = window.prompt(
+    "Vercelに設定した写真受取キーを入力してください。空欄で連携を解除します。",
+    current
+  );
+  if (value === null) return;
+  const key = value.trim();
+  if (!key) {
+    localStorage.removeItem(DELIVERY_KEY_STORAGE);
+    showToast("写真受取の連携を解除しました");
+    return;
+  }
+  if (!safeStorageSet(DELIVERY_KEY_STORAGE, key)) {
+    showToast("受取設定を保存できませんでした");
+    return;
+  }
+  showToast("写真受取を有効にしました");
+}
+
+async function uploadPhotoForDelivery(blob) {
+  const stationKey = safeStorageGet(DELIVERY_KEY_STORAGE);
+  if (!stationKey || !navigator.onLine) return;
+  try {
+    const response = await fetch("/api/photos", {
+      method: "POST",
+      headers: {
+        "Content-Type": "image/jpeg",
+        "X-Station-Key": stationKey
+      },
+      body: blob
+    });
+    if (!response.ok) throw new Error(`upload ${response.status}`);
+    window.setTimeout(() => showToast("受取用QRを更新しました"), 900);
+  } catch (error) {
+    console.warn("受取用写真の送信に失敗しました", error);
+    window.setTimeout(() => showToast("写真は保存済みです・QR送信のみ失敗しました"), 900);
+  }
 }
 
 function toggleRecording() {
@@ -1612,7 +1676,7 @@ function startRecording() {
     showToast("このブラウザは動画録画に対応していません");
     return;
   }
-  const canvas = document.querySelector("canvas");
+  const canvas = document.querySelector("#camera-container canvas");
   const mimeType = chooseRecordingMimeType();
   try {
     const recordingFps = IS_LOW_SPEC_DEVICE ? 20 : 30;

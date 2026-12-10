@@ -1427,7 +1427,7 @@ body.adjustment-mode .capture-ui, body.adjustment-mode .effects-dock { opacity: 
     background: #242327;
   }
 
-  .camera-ambient video {
+  .camera-ambient canvas {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -1435,8 +1435,6 @@ body.adjustment-mode .capture-ui, body.adjustment-mode .effects-dock { opacity: 
     transform: scale(1.18);
     filter: blur(18px) brightness(.74);
   }
-
-  .camera-ambient video.mirrored { transform: scale(-1.18, 1.18); }
 
   .control-deck,
   .capture-ui .mode-selector {

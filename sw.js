@@ -1,4 +1,4 @@
-const CACHE_NAME = "ar-camera-offline-20261210-v15";
+const CACHE_NAME = "ar-camera-offline-preview-v16";
 
 const APP_FILES = [
   "./",
@@ -7,7 +7,7 @@ const APP_FILES = [
   "./sketch.js",
   "./mediapipe-tracker.js",
   "./manifest.webmanifest",
-  "./app_icon.png.optimized.png",
+  "./camera-icon.png",
   "./switch_icon.png",
   "./mimi.png",
   "./hat.png",

@@ -9,7 +9,7 @@
   "theme_color": "#000000",
   "icons": [
     {
-      "src": "app_icon.png.optimized.png",
+      "src": "camera-icon.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"

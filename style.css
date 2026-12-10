@@ -1414,3 +1414,35 @@ body.adjustment-mode .capture-ui, body.adjustment-mode .effects-dock { opacity: 
     bottom: calc(116px + var(--bottom-safe));
   }
 }
+
+.camera-ambient { display: none; }
+
+@media (orientation: portrait) and (max-aspect-ratio: 2/3) {
+  .camera-ambient {
+    display: block;
+    position: absolute;
+    inset: calc(100vw * 4 / 3) 0 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: #242327;
+  }
+
+  .camera-ambient video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center bottom;
+    transform: scale(1.18);
+    filter: blur(18px) brightness(.74);
+  }
+
+  .camera-ambient video.mirrored { transform: scale(-1.18, 1.18); }
+
+  .control-deck,
+  .capture-ui .mode-selector {
+    background: rgba(32, 25, 34, .72);
+    border: 1px solid rgba(255, 229, 242, .22);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+}

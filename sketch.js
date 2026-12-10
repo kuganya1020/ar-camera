@@ -206,7 +206,7 @@ function setup() {
 }
 
 let lastAmbientPaint = -Infinity;
-const ambientLayout = window.matchMedia("(orientation: portrait) and (max-aspect-ratio: 2/3)");
+const ambientLayout = window.matchMedia("not all");
 
 function draw() {
   background(12);

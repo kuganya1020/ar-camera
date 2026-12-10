@@ -1407,12 +1407,19 @@ body.adjustment-mode .capture-ui, body.adjustment-mode .effects-dock { opacity: 
 
 @media (orientation: portrait) {
   .control-deck {
-    bottom: calc(48px + var(--bottom-safe));
+    bottom: calc(4px + var(--bottom-safe));
   }
 
   .capture-ui {
-    bottom: calc(116px + var(--bottom-safe));
+    bottom: calc(88px + var(--bottom-safe));
+    grid-template-rows: 68px 30px;
+    gap: 4px;
   }
+
+  #main-shutter-btn { grid-row: 1; }
+  .capture-ui .mode-selector { grid-row: 2; height: 30px; }
+  .capture-ui .mode-btn { min-height: 0; padding-block: 0; }
+  #audio-note { position: absolute; bottom: 100%; grid-row: auto; }
 }
 
 .camera-ambient { display: none; }

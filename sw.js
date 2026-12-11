@@ -1,4 +1,4 @@
-const CACHE_NAME = "ar-camera-offline-preview-v22";
+const CACHE_NAME = "ar-camera-offline-preview-v23";
 
 const APP_FILES = [
   "./",

@@ -1437,11 +1437,12 @@ body.adjustment-mode .capture-ui, body.adjustment-mode .effects-dock { opacity: 
 .camera-ambient { display: none; }
 
 @media (orientation: portrait) and (max-aspect-ratio: 2/3) {
-  html, body { background: #ead8c6; }
+  :root { --milk-panel: #faf4eb; }
+  html, body { background: var(--milk-panel); }
 
   #app {
     --preview-top: calc(var(--top-safe) + 12px);
-    background: #ead8c6;
+    background: var(--milk-panel);
   }
 
   #camera-container { top: var(--preview-top); }
@@ -1452,7 +1453,7 @@ body.adjustment-mode .capture-ui, body.adjustment-mode .effects-dock { opacity: 
     inset: calc(var(--preview-top) + 100vw * 4 / 3) 0 0;
     overflow: hidden;
     pointer-events: none;
-    background: #f7f0e5;
+    background: transparent;
   }
 
   .camera-ambient canvas, .camera-ambient::after { display: none; }
@@ -1476,7 +1477,7 @@ body.adjustment-mode .capture-ui, body.adjustment-mode .effects-dock { opacity: 
 
   .control-deck,
   .capture-ui .mode-selector {
-    background: #f7f0e5;
+    background: var(--milk-panel);
     border-color: transparent;
     box-shadow: none;
     -webkit-backdrop-filter: none;
@@ -1485,9 +1486,9 @@ body.adjustment-mode .capture-ui, body.adjustment-mode .effects-dock { opacity: 
 
   .capture-ui .mode-btn { color: #3d302b; }
   .capture-ui .mode-btn.active { background: #ffd6ea; }
-  #main-shutter-btn { border-color: #493831; background: #f7f0e5; }
-  body:not(.video-mode):not(.recording) #main-shutter-btn span { background: #ead8c6; }
+  #main-shutter-btn { border-color: #493831; background: var(--milk-panel); }
+  body:not(.video-mode):not(.recording) #main-shutter-btn span { background: #f0e1d0; }
   .effects-dock button { color: #3d302b; }
   .effects-dock button:not(.active) { border-color: #b9a99a; }
-  #audio-note { color: #493831; background: #f7f0e5; }
+  #audio-note { color: #493831; background: var(--milk-panel); }
 }

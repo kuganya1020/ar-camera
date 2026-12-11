@@ -1437,8 +1437,10 @@ body.adjustment-mode .capture-ui, body.adjustment-mode .effects-dock { opacity: 
 .camera-ambient { display: none; }
 
 @media (orientation: portrait) and (max-aspect-ratio: 2/3) {
+  html, body { background: #ead8c6; }
+
   #app {
-    --preview-top: max(8px, var(--top-safe));
+    --preview-top: calc(var(--top-safe) + 12px);
     background: #ead8c6;
   }
 
